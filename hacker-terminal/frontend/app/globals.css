@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@theme {
+  --color-neon: #3dff6e;
+  --color-panel: #0a0f0c;
+  --color-edge: #17301f;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+html,
+body {
+  background: radial-gradient(1200px 600px at 80% -10%, #0c2216 0%, #050706 55%) fixed, #050706;
+  color: #cfeedd;
+}
+
+/* Subtle scanline texture for the terminal aesthetic. */
+body::before {
+  content: "";
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.012) 0 1px, transparent 1px 3px);
+  z-index: 50;
+}
+
+::selection {
+  background: #1d4a2c;
+}
+
+select,
+input,
+textarea {
+  color-scheme: dark;
+}
+
+/* Markdown preview (notes and generated report). */
+.md-preview {
+  font-size: 14px;
+  line-height: 1.65;
+  color: #cfeedd;
+}
+.md-preview h1,
+.md-preview h2,
+.md-preview h3 {
+  color: #3dff6e;
+  font-weight: 600;
+  margin: 1.1em 0 0.4em;
+}
+.md-preview h1 { font-size: 1.4em; border-bottom: 1px solid #17301f; padding-bottom: 4px; }
+.md-preview h2 { font-size: 1.15em; }
+.md-preview p,
+.md-preview ul,
+.md-preview ol { margin: 0.5em 0; }
+.md-preview ul { list-style: disc; padding-left: 1.4em; }
+.md-preview ol { list-style: decimal; padding-left: 1.4em; }
+.md-preview a { color: #7dffa0; text-decoration: underline; }
+.md-preview code {
+  font-family: var(--font-mono);
+  background: #0a0f0c;
+  border: 1px solid #17301f;
+  border-radius: 4px;
+  padding: 0 4px;
+  font-size: 0.92em;
+}
+.md-preview pre {
+  background: #030504;
+  border: 1px solid #17301f;
+  border-radius: 6px;
+  padding: 10px 12px;
+  overflow: auto;
+}
+.md-preview pre code { border: 0; padding: 0; }
+.md-preview blockquote { border-left: 3px solid #3dff6e; padding-left: 12px; color: #9bd3ad; margin: 0.6em 0; }
+.md-preview table { border-collapse: collapse; width: 100%; font-size: 13px; margin: 0.6em 0; }
+.md-preview th,
+.md-preview td { border: 1px solid #17301f; padding: 5px 8px; text-align: left; }
+.md-preview th { background: #0a0f0c; color: #9bd3ad; }

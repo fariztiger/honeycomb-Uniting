@@ -1,0 +1,19 @@
+# One origin for everything: the browser talks to :8080 only.
+# Caddy proxies WebSocket upgrades natively, which Next.js cannot do.
+# Usage: caddy run --config deploy/Caddyfile.example
+:8080 {
+	encode gzip zstd
+
+	# API + live job streams go straight to FastAPI.
+	handle /api/* {
+		reverse_proxy 127.0.0.1:8000
+	}
+	handle /ws/* {
+		reverse_proxy 127.0.0.1:8000
+	}
+
+	# Everything else is the Next.js UI.
+	handle {
+		reverse_proxy 127.0.0.1:3000
+	}
+}

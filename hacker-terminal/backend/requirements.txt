@@ -1,0 +1,6 @@
+# Runtime dependencies for the Hacker Terminal API (pinned for reproducible builds).
+fastapi==0.165.0
+uvicorn[standard]==0.55.0          # provides the websockets/uvloop/httptools extras
+pydantic==2.14.4
+pydantic-settings==2.16.3
+defusedxml==0.7.1                  # safe parsing of Nmap XML (untrusted, target-influenced)

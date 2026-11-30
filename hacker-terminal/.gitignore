@@ -1,0 +1,20 @@
+# Python
+backend/.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+backend/.env
+backend/data/
+data/
+
+# Node / Next.js
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/next-env.d.ts
+*.tsbuildinfo
+
+# Secrets and local artefacts
+.env
+.env.*
+!.env.example
